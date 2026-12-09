@@ -1,6 +1,6 @@
 # Cloudflare デプロイ手順
 
-このドキュメントは、本プロジェクト（Next.js 16.2 / App Router）を Cloudflare へデプロイする手順をまとめたものです。
+このドキュメントは、本プロジェクト（Next.js 16 / App Router）を Cloudflare へデプロイする手順をまとめたものです。
 
 ## Workers と Pages、どちらを使うか
 
@@ -204,6 +204,8 @@ npm run deploy    # 本番デプロイ
 ## Git 連携による自動デプロイ（任意）
 
 手動 `npm run deploy` の代わりに、`main` ブランチへの push で自動デプロイできます。
+
+> **本リポジトリは案 1（Workers Builds）で接続済みです。** `main` へのマージで本番へデプロイされ、PR には Preview URL が発行されます。更新時の確認手順は README の「依存関係の更新」を参照してください。
 
 ### 案 1: Workers Builds（Cloudflare ダッシュボード連携・簡単）
 
