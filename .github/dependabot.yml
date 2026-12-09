@@ -1,0 +1,51 @@
+# 依存関係の定期更新。運用手順は README の「依存関係の更新」を参照
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    # 公開直後の版は避け、この日数が経ってから PR を作る
+    cooldown:
+      semver-major-days: 30
+      semver-minor-days: 7
+      semver-patch-days: 3
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      # next と eslint-config-next は常に同じバージョンへ上げる（メジャー版も含む）
+      nextjs:
+        patterns:
+          - "next"
+          - "eslint-config-next"
+      # それ以外のマイナー・パッチ更新は 1 つの PR にまとめる
+      others:
+        patterns:
+          - "*"
+        exclude-patterns:
+          - "next"
+          - "eslint-config-next"
+        update-types:
+          - "minor"
+          - "patch"
+    # Next.js 以外のメジャー更新は自動で PR を作らない。
+    # Next.js のメジャー版 PR が来たときに、まとめて対応する。
+    # package.json に依存を追加したら、ここにも追加すること
+    ignore:
+      - dependency-name: "react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "react-dom"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/*"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "tailwindcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@tailwindcss/postcss"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "eslint"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "wrangler"
+        update-types: ["version-update:semver-major"]
