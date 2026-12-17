@@ -62,7 +62,7 @@ const localHighlights = [
   },
   {
     title: "駐車場あり",
-    text: "北区周辺からお車でお越しの方にも便利です。ご利用の際は予約時にお知らせください。",
+    text: "大曽根から車で約5分。北区周辺からお車でお越しの方にも便利です。ご利用の際は予約時にお知らせください。",
   },
 ];
 
@@ -71,6 +71,11 @@ const faqs = [
     question: "名古屋市北区でネイルサロンを探しています。最寄り駅はどこですか？",
     answer:
       "桜ネイルサロンは愛知県名古屋市北区上飯田西町にあり、地下鉄・名鉄 上飯田駅3番出口より徒歩約2分です。",
+  },
+  {
+    question: "大曽根駅からの行き方を教えてください。",
+    answer:
+      "地下鉄名城線で平安通駅へ行き、上飯田線に乗り換えて上飯田駅で降ります（2駅）。3番出口から徒歩約2分です。お車なら大曽根から約5分で、駐車場もあります（予約時にお知らせください）。",
   },
   {
     question: "初めてでも予約できますか？",
@@ -209,6 +214,7 @@ export default function Home() {
           { "@type": "Place", name: "上飯田" },
           { "@type": "Place", name: "平安通" },
           { "@type": "Place", name: "志賀本通" },
+          { "@type": "Place", name: "大曽根" },
         ],
         openingHoursSpecification: [
           {
@@ -567,6 +573,10 @@ export default function Home() {
               <div data-reveal="">
                 <dt>アクセス</dt>
                 <dd>地下鉄・名鉄 上飯田駅 3番出口より徒歩約2分</dd>
+              </div>
+              <div data-reveal="">
+                <dt>大曽根から</dt>
+                <dd>地下鉄で2駅（平安通で上飯田線に乗り換え）・車で約5分</dd>
               </div>
               <div data-reveal="">
                 <dt>電話</dt>
