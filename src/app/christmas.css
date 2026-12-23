@@ -1,0 +1,44 @@
+/* シーズン終了時は layout.tsx の christmas.css の import を外す。 */
+.hero {
+  overflow: clip;
+}
+
+.hero::before,
+.hero::after {
+  --snow-height: 480px;
+  --drift: 24px;
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: calc(-1 * var(--snow-height)) -24px 0;
+  z-index: 1;
+  background: url("./snowflakes.svg") repeat;
+  background-size: auto var(--snow-height);
+}
+
+/* 奥の雪は手前の 2/3 の大きさにして、ゆっくり降らせる。 */
+.hero::before {
+  --snow-height: 320px;
+  --drift: -18px;
+  background-position: 82px 98px;
+  opacity: 0.8;
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .hero::before {
+    animation: snowfall 20s linear infinite;
+  }
+
+  .hero::after {
+    animation: snowfall 16s linear infinite;
+  }
+}
+
+@keyframes snowfall {
+  50% {
+    transform: translate(var(--drift), calc(var(--snow-height) / 2));
+  }
+  to {
+    transform: translateY(var(--snow-height));
+  }
+}
