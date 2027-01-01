@@ -683,7 +683,7 @@ export default function Home() {
           <a href="#menu">メニュー</a>
           <a href="#access">アクセス</a>
         </div>
-        <p>© {new Date().getFullYear()} Sakura Nail Salon</p>
+        <p>© Sakura Nail Salon</p>
       </footer>
 
       <a
